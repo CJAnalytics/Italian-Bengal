@@ -1,0 +1,187 @@
+<style>
+.nav-icon-svg{width:1.25rem;height:1.25rem;flex-shrink:0;margin-right:0.75rem;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-logo-prudence{fill:var(--color-text,#0f172a)}.dark .sidebar-logo-prudence{fill:#f1f5f9}
+[data-theme="paraselene-mixed"] .sidebar-logo-prudence{fill:#fafaf9}
+.sidebar-logo-ai{fill:var(--color-primary,#b91c1c)}.dark .sidebar-logo-ai{fill:#f87171}
+[data-theme="paraselene-mixed"] .sidebar-logo-ai{fill:#C9A227}
+.nav-section-label{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#9ca3af}
+.dark .nav-section-label{color:#6b7280}
+[data-theme="dark"] .nav-active,[data-theme="paraselene-mixed"] .nav-active{background:var(--color-nav-active-bg) !important;color:var(--color-nav-active-text) !important}
+</style>
+<aside class="app-sidebar w-64 bg-white dark:bg-gray-800 shadow-md flex-shrink-0 hidden md:flex flex-col justify-between z-20 border-r border-gray-200 dark:border-gray-800">
+    <div>
+        <div class="min-h-[5rem] flex items-center border-b border-gray-200 dark:border-gray-800 px-4 py-4">
+            <a href="/" class="block text-gray-900 dark:text-white focus:outline-none flex items-center" style="min-height: 2.5rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 22" class="h-6 w-auto" style="max-height: 2rem;" aria-label="prudenceAI"><text x="0" y="18" style="font-family:system-ui,-apple-system,sans-serif;font-weight:700;font-size:17px;letter-spacing:-0.02em"><tspan class="sidebar-logo-prudence">prudence</tspan><tspan class="sidebar-logo-ai">AI</tspan></text></svg>
+            </a>
+        </div>
+        <nav class="mt-6 px-4 space-y-1">
+            <p class="nav-section-label px-4 py-2">Home</p>
+            <a href="/" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Action Center</span>
+            </a>
+            <p class="nav-section-label px-4 py-2 mt-4">Analytics</p>
+            <a href="/strategy" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path.startswith('/strategy') or request.path in ('/scorecard', '/okrs', '/hoshin') %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M2 20V8l10-6 10 6v12M10 20v-6h4v6"/><path d="M6 12h2M16 12h2M6 16h2M16 16h2"/></svg><span>Strategy</span>
+            </a>
+            <a href="/renewals" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/renewals' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M21 21v-5h-5"/></svg><span>Renewals</span>
+            </a>
+            <a href="/datalab" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/datalab' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg><span>Data Lab</span>
+            </a>
+            <a href="/import" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/import' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Import</span>
+            </a>
+            <a href="/pipeline" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/pipeline' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M10 17.5h4M6.5 10v4M17.5 10v4"/></svg><span>Pipeline</span>
+            </a>
+            <a href="/data-layer/catalog" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path.startswith('/data-layer') %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg><span>Data Catalog</span>
+            </a>
+            <p class="nav-section-label px-4 py-2 mt-4">Insights</p>
+            <a href="/insights" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/insights' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>Insights</span>
+            </a>
+            <a href="/trends" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/trends' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Trends</span>
+            </a>
+            <a href="/pulse" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/pulse' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Pulse</span>
+            </a>
+            <p class="nav-section-label px-4 py-2 mt-4">Alerts</p>
+            <a href="/alerts" class="flex items-center justify-between px-4 py-3 rounded-lg transition-colors group {% if request.path == '/alerts' or request.path.startswith('/alerts/') %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <div class="flex items-center min-w-0"><svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Alerts</span></div>
+                <span id="navAlertBadge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400 flex-shrink-0">0</span>
+            </a>
+            {% if session.get('role') in ('executive', 'vp', 'director', 'admin') %}
+            <a href="/briefing" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/briefing' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Morning Briefing</span>
+            </a>
+            {% endif %}
+            <p class="nav-section-label px-4 py-2 mt-4">Settings</p>
+            <a href="/knowledge" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path == '/knowledge' %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4h16v13H4z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg><span>Knowledge Base</span>
+            </a>
+            <a href="/settings/config" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path.startswith('/settings/config') or request.path in ('/config', '/alerts/health', '/config/spc', '/slos', '/audit', '/datacomparison') %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span>Configuration</span>
+            </a>
+            <p class="nav-section-label px-4 py-2 mt-4">Model</p>
+            <a href="/rating" class="flex items-center px-4 py-3 rounded-lg transition-colors group {% if request.path.startswith('/rating') %}nav-active bg-red-50 dark:bg-slate-700 text-red-600 dark:text-red-400{% else %}text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700{% endif %}">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg><span>Rating</span>
+            </a>
+            <p class="nav-section-label px-4 py-2 mt-4">Account</p>
+            <a href="/logout" class="flex items-center px-4 py-3 rounded-lg transition-colors group text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700">
+                <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Log out</span>
+            </a>
+        </nav>
+    </div>
+    <div class="p-4 border-t border-gray-200 dark:border-gray-700 space-y-2">
+
+        {% if session.get('user') %}
+        {% set _uparts = session['user'].replace('_', ' ').replace('.', ' ').split() %}
+        {% set _initials = (_uparts[0][0] ~ (_uparts[-1][0] if _uparts|length > 1 else ''))|upper %}
+        {% set _display = _uparts|map('capitalize')|join(' ') %}
+        {% set _role_label = {'executive':'Executive','vp':'VP','director':'Director','manager':'Manager','analyst':'Analyst','underwriter':'Underwriter','admin':'Admin','viewer':'Viewer'}.get(session.get('role',''), session.get('role','')|capitalize) %}
+        <div class="flex items-center gap-3 px-2 py-2 rounded-lg">
+            <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background:var(--color-primary,#b91c1c)">{{ _initials }}</div>
+            <div class="min-w-0 flex-1">
+                <p class="text-sm font-medium truncate" style="color:var(--color-text)">{{ _display }}</p>
+                <p class="text-xs truncate text-gray-400 dark:text-gray-500">{{ _role_label }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="relative" id="themeSelectorWrap">
+            <button type="button" id="themeToggle" class="w-full flex items-center px-4 py-3 rounded-lg transition-colors text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+                <span id="themeToggleIcon" class="text-xl mr-3">🌙</span><span class="text-sm" id="themeToggleLabel">Light / Dark</span>
+            </button>
+            <div id="themeDropdown" class="hidden absolute bottom-full left-0 right-0 mb-1 py-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-30">
+                <button type="button" data-theme-choice="light" class="theme-choice w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-t-lg">Light</button>
+                <button type="button" data-theme-choice="dark" class="theme-choice w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">Dark</button>
+                <button type="button" data-theme-choice="paraselene-mixed" class="theme-choice w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-b-lg">PARASELENE</button>
+            </div>
+        </div>
+        <div class="text-xs text-gray-400 dark:text-gray-500 text-center pt-2">v6.0 Enterprise</div>
+    </div>
+</aside>
+<script>
+(function() {
+    function applyTheme(theme) {
+        var html = document.documentElement;
+        if (theme === 'paraselene-mixed') {
+            html.classList.remove('dark');
+            html.setAttribute('data-theme', 'paraselene-mixed');
+        } else if (theme === 'dark') {
+            html.classList.add('dark');
+            html.setAttribute('data-theme', 'dark');
+        } else {
+            html.classList.remove('dark');
+            html.setAttribute('data-theme', 'light');
+        }
+        localStorage.setItem('color-theme', theme);
+        updateThemeUI(theme);
+    }
+    function updateThemeUI(theme) {
+        var icon = document.getElementById('themeToggleIcon');
+        var label = document.getElementById('themeToggleLabel');
+        if (icon) {
+            if (theme === 'dark') icon.textContent = '☀️';
+            else if (theme === 'paraselene-mixed') icon.textContent = '◆';
+            else icon.textContent = '🌙';
+        }
+        if (label) {
+            if (theme === 'light') label.textContent = 'Light';
+            else if (theme === 'dark') label.textContent = 'Dark';
+            else label.textContent = 'PARASELENE';
+        }
+    }
+    function initTheme() {
+        var themeToggle = document.getElementById('themeToggle');
+        var dropdown = document.getElementById('themeDropdown');
+        var html = document.documentElement;
+        var t = localStorage.getItem('color-theme') || '';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t !== 'light' && t !== 'dark' && t !== 'paraselene-mixed') {
+            t = prefersDark ? 'dark' : 'light';
+            localStorage.setItem('color-theme', t);
+        }
+        if (t === 'paraselene-mixed') {
+            html.classList.remove('dark');
+            html.setAttribute('data-theme', 'paraselene-mixed');
+        } else if (t === 'dark') {
+            html.classList.add('dark');
+            html.setAttribute('data-theme', 'dark');
+        } else {
+            html.classList.remove('dark');
+            html.setAttribute('data-theme', 'light');
+        }
+        updateThemeUI(t);
+
+        if (themeToggle && dropdown) {
+            themeToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdown.classList.toggle('hidden');
+                themeToggle.setAttribute('aria-expanded', dropdown.classList.contains('hidden') ? 'false' : 'true');
+            });
+            document.querySelectorAll('.theme-choice').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var choice = this.getAttribute('data-theme-choice');
+                    applyTheme(choice);
+                    dropdown.classList.add('hidden');
+                    themeToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+            document.addEventListener('click', function() {
+                dropdown.classList.add('hidden');
+                themeToggle.setAttribute('aria-expanded', 'false');
+            });
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTheme);
+    } else {
+        initTheme();
+    }
+})();
+</script>

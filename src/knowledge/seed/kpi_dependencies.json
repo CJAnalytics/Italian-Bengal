@@ -1,0 +1,189 @@
+[
+  {
+    "kpi_code": "loss_ratio",
+    "kpi_name": "Loss Ratio",
+    "description": "Total incurred losses divided by earned premium. Core P&C profitability metric.",
+    "formula": "sum(claim_amount_incurred) / sum(earned_premium)",
+    "required_roles": ["claim_amount_incurred", "earned_premium"],
+    "optional_roles": ["written_premium"],
+    "required_dataset_types": ["loss_run", "premium_listing"],
+    "category": "profitability",
+    "format": "percent"
+  },
+  {
+    "kpi_code": "combined_ratio",
+    "kpi_name": "Combined Ratio",
+    "description": "Loss ratio plus expense ratio. The primary underwriting profitability indicator. Below 100% means underwriting profit.",
+    "formula": "(sum(claim_amount_incurred) + sum(expense_amount)) / sum(earned_premium)",
+    "required_roles": ["claim_amount_incurred", "earned_premium"],
+    "optional_roles": ["ulae", "alae", "expense_amount"],
+    "required_dataset_types": ["loss_run", "premium_listing"],
+    "category": "profitability",
+    "format": "percent"
+  },
+  {
+    "kpi_code": "gwp",
+    "kpi_name": "Gross Written Premium",
+    "description": "Total written premium for the period. Core volume metric.",
+    "formula": "sum(written_premium)",
+    "required_roles": ["written_premium"],
+    "optional_roles": ["effective_date", "transaction_type"],
+    "required_dataset_types": ["premium_listing"],
+    "category": "volume",
+    "format": "currency"
+  },
+  {
+    "kpi_code": "policy_count",
+    "kpi_name": "Policy Count",
+    "description": "Number of policies in force for the period.",
+    "formula": "count(distinct policy_identifier)",
+    "required_roles": ["policy_identifier"],
+    "optional_roles": ["effective_date", "expiry_date", "policy_status"],
+    "required_dataset_types": ["premium_listing"],
+    "category": "volume",
+    "format": "number"
+  },
+  {
+    "kpi_code": "claim_count",
+    "kpi_name": "Claim Count",
+    "description": "Number of claims reported in the period.",
+    "formula": "count(distinct claim_identifier)",
+    "required_roles": ["claim_identifier"],
+    "optional_roles": ["loss_date", "claim_status"],
+    "required_dataset_types": ["loss_run"],
+    "category": "claims",
+    "format": "number"
+  },
+  {
+    "kpi_code": "claim_frequency",
+    "kpi_name": "Claim Frequency",
+    "description": "Claims per unit of exposure (policy count or earned premium units).",
+    "formula": "count(distinct claim_identifier) / count(distinct policy_identifier)",
+    "required_roles": ["claim_identifier", "policy_identifier"],
+    "optional_roles": ["loss_date", "effective_date"],
+    "required_dataset_types": ["loss_run", "premium_listing"],
+    "category": "claims",
+    "format": "decimal"
+  },
+  {
+    "kpi_code": "claim_severity",
+    "kpi_name": "Average Claim Severity",
+    "description": "Average incurred loss per claim.",
+    "formula": "sum(claim_amount_incurred) / count(distinct claim_identifier)",
+    "required_roles": ["claim_amount_incurred", "claim_identifier"],
+    "optional_roles": ["loss_date"],
+    "required_dataset_types": ["loss_run"],
+    "category": "claims",
+    "format": "currency"
+  },
+  {
+    "kpi_code": "average_premium",
+    "kpi_name": "Average Premium per Policy",
+    "description": "Average written premium per policy.",
+    "formula": "sum(written_premium) / count(distinct policy_identifier)",
+    "required_roles": ["written_premium", "policy_identifier"],
+    "optional_roles": ["effective_date", "line_of_business"],
+    "required_dataset_types": ["premium_listing"],
+    "category": "pricing",
+    "format": "currency"
+  },
+  {
+    "kpi_code": "renewal_rate",
+    "kpi_name": "Renewal Rate (Policy Retention)",
+    "description": "Percentage of expiring policies that renew.",
+    "formula": "count(renewed policies) / count(expiring policies)",
+    "required_roles": ["policy_identifier", "expiry_date", "transaction_type"],
+    "optional_roles": ["effective_date", "policy_status"],
+    "required_dataset_types": ["premium_listing"],
+    "category": "retention",
+    "format": "percent"
+  },
+  {
+    "kpi_code": "premium_retention",
+    "kpi_name": "Premium Retention Rate",
+    "description": "Ratio of renewal premium to expiring premium — measures premium adequacy on renewal.",
+    "formula": "sum(renewal written_premium) / sum(prior_year written_premium)",
+    "required_roles": ["written_premium", "expiry_date", "transaction_type"],
+    "optional_roles": ["policy_identifier", "effective_date"],
+    "required_dataset_types": ["premium_listing"],
+    "category": "retention",
+    "format": "percent"
+  },
+  {
+    "kpi_code": "rate_change",
+    "kpi_name": "Rate Change",
+    "description": "Year-over-year change in average premium per unit of exposure.",
+    "formula": "(avg_premium_current / avg_premium_prior) - 1",
+    "required_roles": ["written_premium", "policy_identifier", "effective_date"],
+    "optional_roles": ["total_insured_value", "line_of_business"],
+    "required_dataset_types": ["premium_listing"],
+    "category": "pricing",
+    "format": "percent"
+  },
+  {
+    "kpi_code": "loss_development_factor",
+    "kpi_name": "Loss Development Factor (LDF)",
+    "description": "Factor applied to current losses to project ultimate losses. Derived from the development triangle.",
+    "formula": "sum(cumulative_loss at age+12) / sum(cumulative_loss at age)",
+    "required_roles": ["claim_amount_incurred", "accident_year", "development_age"],
+    "optional_roles": ["claim_amount_paid"],
+    "required_dataset_types": ["loss_triangle"],
+    "category": "reserving",
+    "format": "decimal"
+  },
+  {
+    "kpi_code": "tiv_concentration",
+    "kpi_name": "TIV Concentration",
+    "description": "Total insured value concentrated in a territory or peril zone — concentration risk indicator.",
+    "formula": "sum(total_insured_value) grouped by region",
+    "required_roles": ["total_insured_value", "region"],
+    "optional_roles": ["postal_code", "latitude", "longitude", "construction_type"],
+    "required_dataset_types": ["exposure_listing", "premium_listing"],
+    "category": "exposure",
+    "format": "currency"
+  },
+  {
+    "kpi_code": "net_retention",
+    "kpi_name": "Net Retention (after Reinsurance)",
+    "description": "Net written premium after cessions to reinsurers.",
+    "formula": "sum(written_premium) - sum(ceded_premium)",
+    "required_roles": ["written_premium", "ceded_premium"],
+    "optional_roles": ["treaty_identifier", "line_of_business"],
+    "required_dataset_types": ["premium_listing", "reinsurance_summary"],
+    "category": "reinsurance",
+    "format": "currency"
+  },
+  {
+    "kpi_code": "reinsurance_recovery_ratio",
+    "kpi_name": "Reinsurance Recovery Ratio",
+    "description": "Proportion of gross losses recovered from reinsurers.",
+    "formula": "sum(ceded_loss) / sum(claim_amount_incurred)",
+    "required_roles": ["ceded_premium", "claim_amount_incurred"],
+    "optional_roles": ["treaty_type", "line_of_business"],
+    "required_dataset_types": ["reinsurance_summary", "loss_run"],
+    "category": "reinsurance",
+    "format": "percent"
+  },
+  {
+    "kpi_code": "quote_conversion_rate",
+    "kpi_name": "Quote to Bind Conversion Rate",
+    "description": "Percentage of quotes that result in bound policies.",
+    "formula": "count(bound quotes) / count(total quotes)",
+    "required_roles": ["quote_identifier", "policy_status"],
+    "optional_roles": ["quoted_premium", "bound_date", "line_of_business"],
+    "required_dataset_types": ["quote_listing"],
+    "category": "new_business",
+    "format": "percent"
+  },
+  {
+    "kpi_code": "new_business_premium",
+    "kpi_name": "New Business Written Premium",
+    "description": "Written premium from new policies (first-time insureds, not renewals).",
+    "formula": "sum(written_premium) where transaction_type = new_business",
+    "required_roles": ["written_premium", "transaction_type"],
+    "optional_roles": ["effective_date", "broker_identifier", "line_of_business"],
+    "required_dataset_types": ["premium_listing"],
+    "category": "new_business",
+    "format": "currency"
+  }
+]

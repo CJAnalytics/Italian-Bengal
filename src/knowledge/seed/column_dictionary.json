@@ -1,0 +1,458 @@
+[
+  {
+    "standard_role": "policy_identifier",
+    "category": "identifier",
+    "description": "Unique identifier for a policy record. Typically alphanumeric, high uniqueness ratio.",
+    "aliases": [
+      "policy_number", "policy_no", "policy_id", "pol_no", "pol_num", "policy_num",
+      "policy_ref", "policy_key", "policy", "pol_id", "policynbr", "pol_nbr",
+      "contract_number", "contract_no", "contract_id", "cert_number", "certificate_number",
+      "policy_nbr", "pol", "plcy_no", "plcy_num", "master_policy"
+    ],
+    "applicable_dataset_types": ["premium_listing", "loss_run", "quote_listing", "bordereaux", "exposure_listing"]
+  },
+  {
+    "standard_role": "claim_identifier",
+    "category": "identifier",
+    "description": "Unique identifier for a claim. Typically alphanumeric, high uniqueness ratio in loss run datasets.",
+    "aliases": [
+      "claim_number", "claim_no", "claim_id", "clm_no", "clm_num", "claim_num",
+      "claim_ref", "claim_key", "clm_id", "claimnbr", "clm_nbr", "loss_ref",
+      "occurrence_number", "occurrence_id", "file_number", "file_no"
+    ],
+    "applicable_dataset_types": ["loss_run", "bordereaux"]
+  },
+  {
+    "standard_role": "transaction_identifier",
+    "category": "identifier",
+    "description": "Unique identifier for a financial transaction (endorsement, renewal, cancellation).",
+    "aliases": [
+      "transaction_id", "trans_id", "txn_id", "trx_id", "transaction_number",
+      "trans_no", "txn_no", "trx_no", "endorsement_id", "endorsement_number",
+      "endt_no", "endt_number", "invoice_number", "invoice_id"
+    ],
+    "applicable_dataset_types": ["premium_listing"]
+  },
+  {
+    "standard_role": "broker_identifier",
+    "category": "identifier",
+    "description": "Code or ID for the producing broker, agent, or intermediary.",
+    "aliases": [
+      "broker_id", "broker_code", "broker_no", "agent_id", "producer_id",
+      "intermediary_id", "agent_code", "producer_code", "broker_num",
+      "agt_code", "agt_id", "dist_code", "distributor_id"
+    ],
+    "applicable_dataset_types": ["premium_listing", "loss_run", "quote_listing"]
+  },
+  {
+    "standard_role": "object_identifier",
+    "category": "identifier",
+    "description": "Identifier for the insured object (vehicle, property, location).",
+    "aliases": [
+      "object_id", "vehicle_id", "vin", "property_id", "building_id",
+      "location_id", "asset_id", "unit_id", "item_id", "loc_no", "loc_id",
+      "location_number", "vehicle_number", "vin_number", "serial_number"
+    ],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing"]
+  },
+  {
+    "standard_role": "quote_identifier",
+    "category": "identifier",
+    "description": "Unique identifier for a quote or submission.",
+    "aliases": [
+      "quote_number", "quote_no", "quote_id", "submission_id", "submission_number",
+      "sub_id", "sub_no", "rfq_id", "rfq_number", "proposal_id", "proposal_number"
+    ],
+    "applicable_dataset_types": ["quote_listing"]
+  },
+  {
+    "standard_role": "treaty_identifier",
+    "category": "identifier",
+    "description": "Identifier for a reinsurance treaty or program.",
+    "aliases": [
+      "treaty", "treaty_number", "treaty_id", "treaty_no", "treaty_code",
+      "program_id", "program_number", "program_code", "contract_id",
+      "ri_contract", "re_treaty", "layer_id"
+    ],
+    "applicable_dataset_types": ["reinsurance_summary", "bordereaux"]
+  },
+  {
+    "standard_role": "written_premium",
+    "category": "measure",
+    "description": "Gross written premium — the full premium charged at policy inception or endorsement.",
+    "aliases": [
+      "written_premium", "gwp", "gross_written_premium", "written_prem", "premium_written",
+      "wp", "premium", "gross_premium", "full_premium", "annual_premium",
+      "policy_premium", "total_premium", "prem", "gp", "premium_amount",
+      "renewal_premium", "new_business_premium"
+    ],
+    "applicable_dataset_types": ["premium_listing", "bordereaux"]
+  },
+  {
+    "standard_role": "earned_premium",
+    "category": "measure",
+    "description": "Portion of written premium attributable to the expired portion of the policy period.",
+    "aliases": [
+      "earned_premium", "gep", "gross_earned_premium", "earned_prem", "premium_earned",
+      "ep", "net_earned_premium", "nep", "earned_prem_ytd"
+    ],
+    "applicable_dataset_types": ["premium_listing", "reinsurance_summary"]
+  },
+  {
+    "standard_role": "ceded_premium",
+    "category": "measure",
+    "description": "Premium ceded to reinsurers.",
+    "aliases": [
+      "ceded_premium", "premium_ceded", "ri_premium", "reinsurance_premium",
+      "ceded_gwp", "ceded_gep", "prem_ceded", "reins_prem"
+    ],
+    "applicable_dataset_types": ["reinsurance_summary", "bordereaux"]
+  },
+  {
+    "standard_role": "total_insured_value",
+    "category": "measure",
+    "description": "Total insured value of the risk — replacement cost of the insured property/assets.",
+    "aliases": [
+      "total_insured_value", "tiv", "insured_value", "sum_insured", "si",
+      "building_value", "contents_value", "property_value", "replacement_value",
+      "bi_value", "business_interruption_value", "appraisal_value",
+      "insured_amount", "coverage_amount", "exposure_amount"
+    ],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing"]
+  },
+  {
+    "standard_role": "claim_amount_incurred",
+    "category": "measure",
+    "description": "Total incurred loss — paid amounts plus outstanding case reserve.",
+    "aliases": [
+      "incurred", "claim_amount_incurred", "total_incurred", "incurred_amount",
+      "incurred_loss", "total_loss", "gross_incurred", "net_incurred",
+      "case_incurred", "reported_loss", "loss_incurred"
+    ],
+    "applicable_dataset_types": ["loss_run", "loss_triangle", "bordereaux"]
+  },
+  {
+    "standard_role": "claim_amount_paid",
+    "category": "measure",
+    "description": "Loss payments made to date.",
+    "aliases": [
+      "paid", "claim_amount_paid", "paid_amount", "total_paid", "paid_loss",
+      "amount_paid", "gross_paid", "net_paid", "cash_paid", "loss_paid",
+      "cumulative_paid", "payments_to_date"
+    ],
+    "applicable_dataset_types": ["loss_run", "loss_triangle"]
+  },
+  {
+    "standard_role": "claim_amount_reserved",
+    "category": "measure",
+    "description": "Outstanding case reserve — estimated remaining liability on open claims.",
+    "aliases": [
+      "reserved", "claim_amount_reserved", "reserve", "total_reserve",
+      "outstanding_reserve", "case_reserve", "outstanding", "o_s",
+      "ibnr", "case_outstanding", "loss_reserve"
+    ],
+    "applicable_dataset_types": ["loss_run"]
+  },
+  {
+    "standard_role": "alae",
+    "category": "measure",
+    "description": "Allocated loss adjustment expense — claim handling costs tied to specific claims.",
+    "aliases": [
+      "alae", "allocated_lae", "allocated_loss_adjustment_expense",
+      "defense_cost", "dcc", "litigation_expense", "adjusting_expense"
+    ],
+    "applicable_dataset_types": ["loss_run"]
+  },
+  {
+    "standard_role": "ulae",
+    "category": "measure",
+    "description": "Unallocated loss adjustment expense — overhead claim handling costs not tied to specific claims.",
+    "aliases": [
+      "ulae", "unallocated_lae", "unallocated_loss_adjustment_expense",
+      "general_expense", "overhead_lae"
+    ],
+    "applicable_dataset_types": ["loss_run"]
+  },
+  {
+    "standard_role": "deductible_amount",
+    "category": "measure",
+    "description": "Policy or coverage deductible amount.",
+    "aliases": [
+      "deductible", "deductible_amount", "ded", "ded_amount", "deductible_value",
+      "deductible_per_occurrence", "deductible_aggregate", "retention_amount",
+      "self_insured_retention", "sir"
+    ],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing"]
+  },
+  {
+    "standard_role": "limit_amount",
+    "category": "measure",
+    "description": "Policy or coverage limit — maximum amount payable.",
+    "aliases": [
+      "limit", "limit_amount", "coverage_limit", "policy_limit", "occurrence_limit",
+      "aggregate_limit", "per_occ_limit", "per_occurrence", "max_limit"
+    ],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing", "reinsurance_summary"]
+  },
+  {
+    "standard_role": "base_rate",
+    "category": "measure",
+    "description": "Manual or base rate before application of rating factors.",
+    "aliases": [
+      "base_rate", "base_premium", "manual_rate", "indicated_rate",
+      "approved_rate", "filed_rate", "standard_rate"
+    ],
+    "applicable_dataset_types": ["ratebook"]
+  },
+  {
+    "standard_role": "rate_relativity",
+    "category": "measure",
+    "description": "Multiplicative rating factor or relativity applied to the base rate.",
+    "aliases": [
+      "rate_relativity", "relativity", "factor", "rating_factor", "rate_factor",
+      "multiplier", "differential", "loading", "surcharge", "discount",
+      "territory_factor", "class_factor", "age_factor", "model_year_factor"
+    ],
+    "applicable_dataset_types": ["ratebook"]
+  },
+  {
+    "standard_role": "line_of_business",
+    "category": "dimension",
+    "description": "Line of business or product line (e.g., Personal Auto, Personal Property, Commercial GL).",
+    "aliases": [
+      "line_of_business", "lob", "business_line", "line", "product_line", "product",
+      "insurance_type", "coverage_line", "class_of_business", "cob",
+      "personal_auto", "commercial_auto", "property", "liability",
+      "pol_type", "policy_type"
+    ],
+    "applicable_dataset_types": ["premium_listing", "loss_run", "quote_listing", "ratebook", "reinsurance_summary", "bordereaux", "exposure_listing"]
+  },
+  {
+    "standard_role": "region",
+    "category": "dimension",
+    "description": "Geographic region, territory, province, state, or underwriting zone.",
+    "aliases": [
+      "region", "territory", "province", "state", "geography", "geo", "zone",
+      "rating_territory", "underwriting_territory", "sales_territory",
+      "cresta_zone", "nat_cat_zone", "flood_zone", "wind_zone",
+      "country", "market", "district"
+    ],
+    "applicable_dataset_types": ["premium_listing", "loss_run", "quote_listing", "ratebook", "exposure_listing"]
+  },
+  {
+    "standard_role": "peril",
+    "category": "dimension",
+    "description": "Cause of loss or named peril (e.g., Fire, Wind, Water, Collision, Liability).",
+    "aliases": [
+      "peril", "cause_of_loss", "loss_cause", "cause", "peril_code",
+      "loss_type", "loss_category", "hazard_type", "incident_type",
+      "accident_type", "event_type"
+    ],
+    "applicable_dataset_types": ["loss_run", "ratebook"]
+  },
+  {
+    "standard_role": "coverage_type",
+    "category": "dimension",
+    "description": "Coverage type or coverage code (e.g., Collision, Comprehensive, Fire, Liability).",
+    "aliases": [
+      "coverage_type", "coverage_code", "cov_type", "cov_code", "coverage_desc",
+      "coverage_name", "coverage", "cov", "endorsement_type", "rider_type"
+    ],
+    "applicable_dataset_types": ["premium_listing", "loss_run", "ratebook", "bordereaux", "exposure_listing"]
+  },
+  {
+    "standard_role": "broker_name",
+    "category": "dimension",
+    "description": "Name of the producing broker, agent, or intermediary.",
+    "aliases": [
+      "broker_name", "agent_name", "producer_name", "intermediary_name", "broker",
+      "agent", "producer", "distributor", "broker_firm", "agency_name"
+    ],
+    "applicable_dataset_types": ["premium_listing", "loss_run", "quote_listing"]
+  },
+  {
+    "standard_role": "policy_status",
+    "category": "dimension",
+    "description": "Current status of the policy (active, expired, cancelled, lapsed).",
+    "aliases": [
+      "policy_status", "pol_status", "status", "policy_state",
+      "in_force", "active", "expired", "cancelled", "lapsed",
+      "policy_condition", "policy_flag"
+    ],
+    "applicable_dataset_types": ["premium_listing"]
+  },
+  {
+    "standard_role": "claim_status",
+    "category": "dimension",
+    "description": "Current status of the claim (open, closed, reserved, reopened).",
+    "aliases": [
+      "claim_status", "clm_status", "status", "claim_state",
+      "open", "closed", "reserved", "settled", "denied",
+      "claim_condition", "claim_flag", "file_status"
+    ],
+    "applicable_dataset_types": ["loss_run"]
+  },
+  {
+    "standard_role": "transaction_type",
+    "category": "dimension",
+    "description": "Type of premium transaction (new business, renewal, endorsement, cancellation).",
+    "aliases": [
+      "transaction_type", "trans_type", "txn_type", "trx_type", "transaction_code",
+      "movement_type", "change_type", "adjustment_type",
+      "new_business", "renewal", "endorsement", "cancellation", "mid_term"
+    ],
+    "applicable_dataset_types": ["premium_listing"]
+  },
+  {
+    "standard_role": "construction_type",
+    "category": "dimension",
+    "description": "Construction class of the insured structure (Frame, Masonry, Steel, Fire Resistive).",
+    "aliases": [
+      "construction_type", "construction", "const_type", "const_class",
+      "construction_class", "building_construction", "structure_type",
+      "frame", "masonry", "steel", "fire_resistive", "wood_frame"
+    ],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing", "ratebook"]
+  },
+  {
+    "standard_role": "occupancy_type",
+    "category": "dimension",
+    "description": "Occupancy class of the insured property (Office, Retail, Manufacturing, etc.).",
+    "aliases": [
+      "occupancy_type", "occupancy", "occ_type", "occ_class", "occupancy_class",
+      "building_use", "use_class", "sic_code", "naics_code", "industry_code",
+      "office", "retail", "manufacturing", "warehouse", "residential"
+    ],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing", "ratebook"]
+  },
+  {
+    "standard_role": "risk_tier",
+    "category": "dimension",
+    "description": "Underwriting risk tier or class (Preferred, Standard, Substandard, Non-standard).",
+    "aliases": [
+      "risk_tier", "risk_class", "underwriting_class", "uw_class", "tier",
+      "preferred", "standard", "substandard", "non_standard",
+      "credit_tier", "credit_score_band", "preferred_class"
+    ],
+    "applicable_dataset_types": ["premium_listing", "quote_listing"]
+  },
+  {
+    "standard_role": "reinsurer_name",
+    "category": "dimension",
+    "description": "Name or code of the reinsurer or retrocessionaire.",
+    "aliases": [
+      "reinsurer", "ri_company", "reinsurance_company", "cedant", "retrocessionaire",
+      "ri_name", "reinsurer_name", "reinsurer_code", "panel_reinsurer"
+    ],
+    "applicable_dataset_types": ["reinsurance_summary", "bordereaux"]
+  },
+  {
+    "standard_role": "treaty_type",
+    "category": "dimension",
+    "description": "Type of reinsurance arrangement (Quota Share, Surplus, XL, Cat XL, Stop Loss).",
+    "aliases": [
+      "treaty_type", "ri_type", "reinsurance_type", "treaty_structure",
+      "quota_share", "surplus", "excess_of_loss", "xl", "cat_xl",
+      "stop_loss", "proportional", "non_proportional"
+    ],
+    "applicable_dataset_types": ["reinsurance_summary", "bordereaux"]
+  },
+  {
+    "standard_role": "effective_date",
+    "category": "date",
+    "description": "Date the policy coverage became effective (inception date).",
+    "aliases": [
+      "effective_date", "eff_date", "inception_date", "inception", "policy_effective_date",
+      "start_date", "commencement_date", "policy_start", "from_date",
+      "policy_date", "bound_date", "issue_date"
+    ],
+    "applicable_dataset_types": ["premium_listing", "quote_listing", "bordereaux"]
+  },
+  {
+    "standard_role": "expiry_date",
+    "category": "date",
+    "description": "Date the policy coverage expires.",
+    "aliases": [
+      "expiry_date", "expiration_date", "exp_date", "policy_expiry_date",
+      "end_date", "termination_date", "maturity_date", "policy_end",
+      "to_date", "expiry", "expiration"
+    ],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing"]
+  },
+  {
+    "standard_role": "loss_date",
+    "category": "date",
+    "description": "Date of the loss event or accident.",
+    "aliases": [
+      "loss_date", "date_of_loss", "dol", "occurrence_date", "accident_date",
+      "incident_date", "event_date", "loss_event_date", "date_of_accident",
+      "date_of_incident", "date_of_occurrence"
+    ],
+    "applicable_dataset_types": ["loss_run"]
+  },
+  {
+    "standard_role": "report_date",
+    "category": "date",
+    "description": "Date the claim was first reported to the insurer.",
+    "aliases": [
+      "report_date", "reported_date", "notification_date", "claim_report_date",
+      "date_reported", "first_notice_date", "fnol_date", "receipt_date"
+    ],
+    "applicable_dataset_types": ["loss_run"]
+  },
+  {
+    "standard_role": "transaction_date",
+    "category": "date",
+    "description": "Date of a premium transaction (endorsement, renewal, cancellation).",
+    "aliases": [
+      "transaction_date", "trans_date", "txn_date", "trx_date", "posting_date",
+      "accounting_date", "processing_date", "booking_date", "entry_date"
+    ],
+    "applicable_dataset_types": ["premium_listing"]
+  },
+  {
+    "standard_role": "accident_year",
+    "category": "date",
+    "description": "Accident year (4-digit year) for triangle and development analysis.",
+    "aliases": [
+      "accident_year", "ay", "acc_yr", "loss_year", "occurrence_year",
+      "policy_year", "py", "underwriting_year", "uy", "uwy",
+      "year_of_account", "yoa"
+    ],
+    "applicable_dataset_types": ["loss_triangle", "loss_run"]
+  },
+  {
+    "standard_role": "development_age",
+    "category": "dimension",
+    "description": "Development age in months for loss triangles (12, 24, 36, ...).",
+    "aliases": [
+      "development_age", "dev_age", "age", "months_developed", "eval_age",
+      "maturity", "development_period", "age_months"
+    ],
+    "applicable_dataset_types": ["loss_triangle"]
+  },
+  {
+    "standard_role": "latitude",
+    "category": "geospatial",
+    "description": "Latitude coordinate of the insured location.",
+    "aliases": ["latitude", "lat", "y_coord", "y_coordinate"],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing"]
+  },
+  {
+    "standard_role": "longitude",
+    "category": "geospatial",
+    "description": "Longitude coordinate of the insured location.",
+    "aliases": ["longitude", "lon", "lng", "long", "x_coord", "x_coordinate"],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing"]
+  },
+  {
+    "standard_role": "postal_code",
+    "category": "geospatial",
+    "description": "Postal or ZIP code of the insured location.",
+    "aliases": [
+      "postal_code", "zip_code", "zip", "postcode", "fsa", "postal",
+      "forward_sortation_area", "zipcode", "post_code"
+    ],
+    "applicable_dataset_types": ["premium_listing", "exposure_listing"]
+  }
+]

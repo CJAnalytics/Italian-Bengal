@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in – prudenceAI</title>
+    {% include 'partials/theme_and_fonts.html' %}
+    <style>
+        .login-logo-ai { color: var(--color-primary, #96132A); }
+        .login-btn-primary { background: var(--color-primary, #96132A); }
+        .login-btn-primary:hover { background: #801C32; }
+        .login-theme-label { color: var(--color-text-muted, #78716c); }
+        .login-theme-choice { color: var(--color-primary, #96132A); transition: color 0.15s, border-color 0.15s; }
+        .login-theme-choice:hover { color: var(--color-accent, #C9A227); }
+        .login-theme-choice.active { color: var(--color-accent, #C9A227); font-weight: 600; border-bottom: 2px solid var(--color-accent, #C9A227); }
+        .login-input-focus:focus { --tw-ring-color: var(--color-primary, #96132A); border-color: var(--color-primary, #96132A); }
+        .login-error { color: var(--color-primary, #96132A); }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 font-sans min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-sm">
+        <div class="text-center mb-8">
+            <span class="text-2xl font-bold text-gray-900 dark:text-white" style="letter-spacing:-0.02em">prudence</span><span class="login-logo-ai text-2xl font-bold">AI</span>
+        </div>
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+            <h1 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Sign in</h1>
+            {% if error %}
+            <p class="login-error text-sm mb-4">{{ error }}</p>
+            {% endif %}
+            <form method="post" action="{{ url_for('auth.login') }}" class="space-y-4">
+                <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+                <div>
+                    <label for="username" class="block text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Username</label>
+                    <input id="username" name="username" type="text" required autocomplete="username"
+                           class="login-input-focus w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg text-sm focus:ring-2 focus:ring-offset-0">
+                </div>
+                <div>
+                    <label for="password" class="block text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Password</label>
+                    <input id="password" name="password" type="password" required autocomplete="current-password"
+                           class="login-input-focus w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg text-sm focus:ring-2 focus:ring-offset-0">
+                </div>
+                <button type="submit" class="login-btn-primary w-full py-2.5 text-white rounded-lg text-sm font-medium hover:bg-opacity-90 focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 dark:focus:ring-offset-gray-800 focus:ring-[var(--color-primary)]">Sign in</button>
+            </form>
+            <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+                <p class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-3">Quick Sign-in (Test Roles)</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="quickLogin('josh_allen')" class="flex flex-col items-start px-3 py-2 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-all group text-left">
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-200 group-hover:text-[var(--color-primary)]">Josh Allen</span>
+                        <span class="text-[10px] text-gray-400 uppercase">Executive</span>
+                    </button>
+                    <button type="button" onclick="quickLogin('trey_anastasio')" class="flex flex-col items-start px-3 py-2 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-all group text-left">
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-200 group-hover:text-[var(--color-primary)]">Trey Anastasio</span>
+                        <span class="text-[10px] text-gray-400 uppercase">VP</span>
+                    </button>
+                    <button type="button" onclick="quickLogin('thom_yorke')" class="flex flex-col items-start px-3 py-2 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-all group text-left">
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-200 group-hover:text-[var(--color-primary)]">Thom Yorke</span>
+                        <span class="text-[10px] text-gray-400 uppercase">Director</span>
+                    </button>
+                    <button type="button" onclick="quickLogin('gregg_allman')" class="flex flex-col items-start px-3 py-2 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-all group text-left">
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-200 group-hover:text-[var(--color-primary)]">Gregg Allman</span>
+                        <span class="text-[10px] text-gray-400 uppercase">Manager</span>
+                    </button>
+                    <button type="button" onclick="quickLogin('harrison')" class="flex flex-col items-start px-3 py-2 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-all group text-left">
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-200 group-hover:text-[var(--color-primary)]">Harrison</span>
+                        <span class="text-[10px] text-gray-400 uppercase">Analyst</span>
+                    </button>
+                    <button type="button" onclick="quickLogin('andrew')" class="flex flex-col items-start px-3 py-2 bg-gray-50 dark:bg-gray-800/50 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 transition-all group text-left">
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-200 group-hover:text-[var(--color-primary)]">Andrew</span>
+                        <span class="text-[10px] text-gray-400 uppercase">Underwriter</span>
+                    </button>
+                </div>
+                <div class="mt-4 flex items-center justify-center gap-4 text-[10px] text-gray-400 uppercase tracking-widest">
+                    <button type="button" onclick="quickLogin('demo')" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Demo</button>
+                    <span class="w-1 h-1 bg-gray-300 dark:bg-gray-600 rounded-full"></span>
+                    <button type="button" onclick="quickLogin('admin')" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Admin</button>
+                    <span class="w-1 h-1 bg-gray-300 dark:bg-gray-600 rounded-full"></span>
+                    <button type="button" onclick="quickLogin('viewer')" class="hover:text-gray-600 dark:hover:text-gray-300 transition-colors">Viewer</button>
+                </div>
+            </div>
+        </div>
+        <p class="login-theme-label mt-4 text-center text-xs">
+            Theme:
+            <button type="button" class="login-theme-choice px-2 py-1 rounded border-b-2 border-transparent" data-theme-choice="light">Light</button>
+            <button type="button" class="login-theme-choice px-2 py-1 rounded border-b-2 border-transparent" data-theme-choice="dark">Dark</button>
+            <button type="button" class="login-theme-choice px-2 py-1 rounded border-b-2 border-transparent" data-theme-choice="paraselene-mixed">PARASELENE</button>
+        </p>
+    </div>
+    <script>
+        (function() {
+            function applyTheme(theme) {
+                var html = document.documentElement;
+                if (theme === 'paraselene-mixed') {
+                    html.classList.remove('dark');
+                    html.setAttribute('data-theme', 'paraselene-mixed');
+                } else if (theme === 'dark') {
+                    html.classList.add('dark');
+                    html.setAttribute('data-theme', 'dark');
+                } else {
+                    html.classList.remove('dark');
+                    html.setAttribute('data-theme', 'light');
+                }
+                localStorage.setItem('color-theme', theme);
+                setActiveThemeButton(theme);
+            }
+            function setActiveThemeButton(theme) {
+                document.querySelectorAll('.login-theme-choice').forEach(function(btn) {
+                    btn.classList.toggle('active', btn.getAttribute('data-theme-choice') === theme);
+                });
+            }
+            document.querySelectorAll('.login-theme-choice').forEach(function(btn) {
+                btn.addEventListener('click', function() { applyTheme(this.getAttribute('data-theme-choice')); });
+            });
+            setActiveThemeButton(localStorage.getItem('color-theme') || 'light');
+        })();
+
+        function quickLogin(uname, pwd) {
+            document.getElementById('username').value = uname;
+            document.getElementById('password').value = pwd || 'Chris';
+            document.querySelector('form').submit();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+[
+  {
+    "type": "ratebook",
+    "label": "Ratebook / Rate Tables",
+    "description": "Actuarial rate tables containing base rates, rating factors, and differentials used to compute premiums. Typically contains LOB, territory, class codes, and multiplicative or additive factors. May be wide-pivoted with one column per coverage or age band.",
+    "structural_hints": {
+      "likely_shape": "wide_pivoted",
+      "typical_row_count_range": [10, 5000],
+      "numeric_col_pct_min": 0.4,
+      "expected_dimensions": ["territory", "class", "lob", "coverage", "age_band", "model_year", "construction", "occupancy"],
+      "expected_measures": ["base_rate", "factor", "relativity", "differential", "rate", "pure_premium", "loading"]
+    },
+    "column_name_signals": [
+      "rate", "factor", "relativity", "differential", "loading", "base_rate", "territory_factor",
+      "class_code", "rating_factor", "pure_premium", "lob_factor", "coverage_factor", "age_factor",
+      "model_year", "vehicle_class", "construction_class", "occupancy_class", "rate_level",
+      "rate_change", "manual_rate", "indicated_rate", "approved_rate", "filed_rate"
+    ],
+    "value_distribution_hints": [
+      "numeric values between 0.001 and 10.0 suggest rate relativities",
+      "many values close to 1.0 suggest multiplicative factors",
+      "integer values 1-99 with label column suggest class codes"
+    ],
+    "disqualifying_signals": ["claim_number", "policy_number", "loss_date", "incurred", "paid_loss"]
+  },
+  {
+    "type": "premium_listing",
+    "label": "Premium / Policy Listing",
+    "description": "One row per policy or per policy-coverage combination. Contains policy identifiers, insured details, coverage information, written premium, effective/expiry dates, and broker information. Core transactional data for GWP and portfolio analytics.",
+    "structural_hints": {
+      "likely_shape": "long_form",
+      "typical_row_count_range": [100, 5000000],
+      "numeric_col_pct_min": 0.15,
+      "expected_dimensions": ["lob", "coverage_type", "status", "region", "broker", "territory", "risk_tier"],
+      "expected_measures": ["premium", "written_premium", "earned_premium", "tiv", "sum_insured", "deductible", "limit"]
+    },
+    "column_name_signals": [
+      "policy_number", "policy_no", "policy_id", "pol_no", "insured", "policyholder",
+      "written_premium", "gwp", "earned_premium", "effective_date", "expiry_date",
+      "inception_date", "renewal_date", "premium", "tiv", "sum_insured", "coverage_type",
+      "lob", "line_of_business", "broker_code", "agent_code", "territory", "state", "province",
+      "risk_tier", "status", "policy_status", "cancellation_date", "endorsement"
+    ],
+    "value_distribution_hints": [
+      "date columns with 1-year gaps suggest effective/expiry pair",
+      "policy_number column with high uniqueness ratio (>0.95)",
+      "premium values typically $100 - $500,000 range"
+    ],
+    "disqualifying_signals": ["claim_number", "loss_date", "incurred_loss", "factor", "relativity"]
+  },
+  {
+    "type": "loss_run",
+    "label": "Losses / Claims (Loss Run)",
+    "description": "One row per claim or per claim-coverage combination. Contains claim identifiers, loss dates, cause of loss, claim status, incurred/paid/reserved amounts, and associated policy references. Core data for loss ratio and frequency/severity analytics.",
+    "structural_hints": {
+      "likely_shape": "long_form",
+      "typical_row_count_range": [50, 2000000],
+      "numeric_col_pct_min": 0.25,
+      "expected_dimensions": ["claim_status", "cause_of_loss", "peril", "coverage_type", "lob"],
+      "expected_measures": ["incurred_loss", "paid_loss", "case_reserve", "ibnr", "alae", "ulae", "total_incurred", "loss_amount"]
+    },
+    "column_name_signals": [
+      "claim_number", "claim_no", "claim_id", "clm_no", "loss_date", "report_date",
+      "incurred_loss", "paid_loss", "case_reserve", "ibnr", "total_incurred", "alae", "ulae",
+      "cause_of_loss", "peril", "claim_status", "open", "closed", "reserved",
+      "claimant", "adjuster", "cat_indicator", "cat_code", "reopen_date", "close_date",
+      "subrogation", "salvage", "recovery"
+    ],
+    "value_distribution_hints": [
+      "loss_date typically precedes today and is after effective_date",
+      "incurred amounts typically larger than paid (reserve > 0)",
+      "claim_status with values like open/closed/reserved"
+    ],
+    "disqualifying_signals": ["factor", "relativity", "rate", "quote_number", "gwp"]
+  },
+  {
+    "type": "quote_listing",
+    "label": "Quotes / New Business Pipeline",
+    "description": "One row per quote or submission. Contains prospect/applicant details, quoted premium, coverage requested, underwriter notes, and disposition (bound/declined/NTU). Used for conversion rate and new business analytics.",
+    "structural_hints": {
+      "likely_shape": "long_form",
+      "typical_row_count_range": [50, 500000],
+      "numeric_col_pct_min": 0.10,
+      "expected_dimensions": ["quote_status", "disposition", "lob", "broker", "underwriter"],
+      "expected_measures": ["quoted_premium", "bound_premium", "tiv_quoted", "commission"]
+    },
+    "column_name_signals": [
+      "quote_number", "quote_id", "submission_id", "submission_date", "quote_date",
+      "quoted_premium", "bound_premium", "quote_status", "disposition", "declined_reason",
+      "ntu_reason", "underwriter", "uw_code", "applicant", "prospect", "conversion",
+      "bound_date", "referral_reason", "prior_carrier", "prior_premium"
+    ],
+    "value_distribution_hints": [
+      "quote_status with values like quoted/bound/declined/NTU/referred",
+      "submission_date often within 90 days of bound_date or missing if not bound"
+    ],
+    "disqualifying_signals": ["claim_number", "loss_date", "incurred_loss", "factor", "relativity"]
+  },
+  {
+    "type": "loss_triangle",
+    "label": "Loss Development Triangle",
+    "description": "Actuarial development triangle showing cumulative or incremental losses by accident year (rows) and development age (columns, e.g. 12, 24, 36 months). Wide-pivoted format is standard. Used for IBNR estimation and reserve analysis.",
+    "structural_hints": {
+      "likely_shape": "wide_pivoted",
+      "typical_row_count_range": [5, 30],
+      "numeric_col_pct_min": 0.6,
+      "expected_dimensions": ["accident_year", "underwriting_year", "policy_year"],
+      "expected_measures": ["cumulative_loss", "incremental_loss", "development_factor", "tail_factor"]
+    },
+    "column_name_signals": [
+      "accident_year", "ay", "underwriting_year", "policy_year", "development_age",
+      "12", "24", "36", "48", "60", "72", "84", "96", "108", "120",
+      "cumulative", "incremental", "dev_factor", "ldf", "tail", "ult",
+      "selected", "reported", "paid", "case", "ibnr"
+    ],
+    "value_distribution_hints": [
+      "column headers are numeric (12, 24, 36...) or month-counts",
+      "row labels are 4-digit years (2015, 2016...)",
+      "values increase monotonically across columns (cumulative) or vary (incremental)",
+      "very small number of rows (typically 5-20)"
+    ],
+    "disqualifying_signals": ["policy_number", "claim_number", "broker", "insured"]
+  },
+  {
+    "type": "reinsurance_summary",
+    "label": "Reinsurance / Treaty Summary",
+    "description": "Summary of reinsurance arrangements including treaty details, cession percentages, reinsurer shares, premiums ceded, and recoveries. May be by layer, program, or LOB.",
+    "structural_hints": {
+      "likely_shape": "long_form",
+      "typical_row_count_range": [5, 5000],
+      "numeric_col_pct_min": 0.20,
+      "expected_dimensions": ["treaty_type", "reinsurer", "lob", "layer", "program_year"],
+      "expected_measures": ["premium_ceded", "loss_ceded", "retention", "limit_ri", "attachment_point", "cession_pct"]
+    },
+    "column_name_signals": [
+      "treaty", "treaty_number", "reinsurer", "ri_company", "cedant", "cession",
+      "premium_ceded", "loss_ceded", "retention", "net_retained", "attachment",
+      "limit_ri", "xs_of", "layer", "quota_share", "surplus", "xl", "cat_xl",
+      "program_year", "treaty_year", "reinstatement", "deposit_premium", "minimum_premium"
+    ],
+    "value_distribution_hints": [
+      "cession percentages typically 0-100%",
+      "reinsurer names are company names or abbreviations",
+      "attachment/limit values typically in millions"
+    ],
+    "disqualifying_signals": ["claim_number", "loss_date", "factor", "relativity", "quote_number"]
+  },
+  {
+    "type": "bordereaux",
+    "label": "Bordereaux",
+    "description": "Detailed cession schedule submitted to reinsurers. Contains individual policy or claim data with cession amounts, reinsurer share, and treaty reference. Can be a premium bordereaux (policy-level) or claims bordereaux (claim-level).",
+    "structural_hints": {
+      "likely_shape": "long_form",
+      "typical_row_count_range": [50, 500000],
+      "numeric_col_pct_min": 0.20,
+      "expected_dimensions": ["treaty", "reinsurer_share", "cession_type", "lob"],
+      "expected_measures": ["gross_premium", "ceded_premium", "net_premium", "gross_loss", "ceded_loss", "ri_share"]
+    },
+    "column_name_signals": [
+      "bordereaux", "bord", "cession_type", "ri_share", "reinsurer_share", "treaty_ref",
+      "gross_premium", "ceded_premium", "net_premium", "gross_loss", "ceded_loss",
+      "ri_recovery", "bordereau_date", "settlement_date", "account_period",
+      "policy_number", "claim_number", "cedant_reference"
+    ],
+    "value_distribution_hints": [
+      "ri_share values between 0 and 1 (proportion) or 0-100 (percentage)",
+      "has both policy/claim identifiers AND reinsurance fields",
+      "account_period is typically quarterly or annual"
+    ],
+    "disqualifying_signals": ["factor", "relativity", "quote_number", "accident_year"]
+  },
+  {
+    "type": "exposure_listing",
+    "label": "Exposure / TIV Listing",
+    "description": "Portfolio-level exposure data. Contains location or policy-level total insured values, coverage limits, deductibles, and geographic/hazard attributes. Used for exposure management, catastrophe modeling, and concentration risk.",
+    "structural_hints": {
+      "likely_shape": "long_form",
+      "typical_row_count_range": [10, 5000000],
+      "numeric_col_pct_min": 0.25,
+      "expected_dimensions": ["location_type", "construction_type", "occupancy_type", "territory", "peril"],
+      "expected_measures": ["tiv", "sum_insured", "building_value", "contents_value", "bi_value", "limit", "deductible"]
+    },
+    "column_name_signals": [
+      "tiv", "total_insured_value", "sum_insured", "building_value", "contents_value",
+      "bi_value", "business_interruption", "limit", "deductible", "latitude", "longitude",
+      "address", "postal_code", "zip_code", "construction_type", "occupancy_type",
+      "year_built", "stories", "sprinkler", "location_id", "loc_no", "cresta_zone",
+      "flood_zone", "wind_zone", "earthquake_zone", "hazard_score"
+    ],
+    "value_distribution_hints": [
+      "tiv values typically $50,000 - $500,000,000+",
+      "latitude/longitude present for geocoded locations",
+      "construction_type values like frame/masonry/steel/concrete"
+    ],
+    "disqualifying_signals": ["claim_number", "loss_date", "factor", "relativity", "quote_number", "accident_year"]
+  }
+]
